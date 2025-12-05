@@ -1,75 +1,6 @@
 import java.util.*;
 import java.io.*;
 
-// ====================== EMPLOYEE CLASS ==========================
-class Employee {
-	int empId;
-	String name;
-	String dep;
-
-	// Refactored: Introduce parameter object
-	BankAccount account;
-
-	long mobileNo;
-	double salary;
-	int managementlevel;
-	String Entity;
-	String facility;
-
-	Employee(int empId, String name, long mobileNo, double salary, BankAccount account, String dep, String facility,
-			 int managementlevel, String Entity) {
-		this.empId = empId;
-		this.name = name;
-		this.dep = dep;
-		this.account = account;
-		this.salary = salary;
-		this.mobileNo = mobileNo;
-		this.managementlevel = managementlevel;
-		this.Entity = Entity;
-		this.facility = facility;
-	}
-
-	void display() {
-		System.out.println("----------------------------------");
-		System.out.println("Employee ID   : " + empId);
-		System.out.println("Name          : " + name);
-		System.out.println("Department    : " + dep);
-		System.out.println("Bank          : " + account.getBankName());
-		System.out.println("Mobile No     : " + mobileNo);
-		System.out.println("Facility      : " + facility);
-		System.out.println("Bank Acc No   : " + account.getAccountNumber());
-		System.out.println("IFSC Code     : " + account.getIfscCode());
-		System.out.println("Management Lv : " + managementlevel);
-		System.out.println("Entity        : " + Entity);
-	}
-}
-
-// ====================== NEWEMPLOYEE CLASS ==========================
-class NewEmployee extends Employee {
-	double hra, da;
-	// SMELL: Magic Numbers
-	double providentfund = 2500;
-	double proffessionaltax = 200;
-	double incometax = 1200;
-
-	NewEmployee(int empId, String name, long mobileNo, double salary, BankAccount account, String dep, String facility,
-			int managementlevel, String Entity) {
-		super(empId, name, mobileNo, salary, account, dep, facility, managementlevel, Entity);
-		recomputeSalary();
-	}
-
-	void recomputeSalary() {
-		// SMELL: Magic Numbers
-		hra = 0.2 * salary;
-		da = 0.1 * salary;
-	}
-
-	double totalSalary() {
-		return salary + hra + da + providentfund - proffessionaltax - incometax;
-	}
-}
-
-// ====================== PAYROLL SYSTEM MAIN CLASS ==========================
 public class PayrollSystem {
 
 	static Scanner sc = new Scanner(System.in);
@@ -267,9 +198,9 @@ public class PayrollSystem {
 		System.out.printf("| Basic Salary  : %-30.2f |\n", emp.salary);
 		System.out.printf("| HRA (20%%)     : %-30.2f |\n", emp.hra);
 		System.out.printf("| DA  (10%%)     : %-30.2f |\n", emp.da);
-		System.out.printf("| ProvidentFund : %-30.2f |\n", emp.providentfund);
-		System.out.printf("| ProfessionTax : %-30.2f |\n", emp.proffessionaltax);
-		System.out.printf("| IncomeTax     : %-30.2f |\n", emp.incometax);
+		System.out.printf("| ProvidentFund : %-30.2f |\n", NewEmployee.PROVIDENT_FUND);
+		System.out.printf("| ProfessionTax : %-30.2f |\n", NewEmployee.PROFESSIONAL_TAX);
+		System.out.printf("| IncomeTax     : %-30.2f |\n", NewEmployee.INCOME_TAX);
 		System.out.println("+---------------------------------------------+");
 		System.out.printf("| NET SALARY    : %-30.2f |\n", emp.totalSalary());
 		System.out.println("+---------------------------------------------+");
